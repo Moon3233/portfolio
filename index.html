@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta
+		name="description"
+		content="Découvrez mon portfolio, développeur fullstack spécialisé dans le développement web avec Python, Django, JavaScript et React. Explorez mes projets personnels, dont un site de jeux multijoueurs !"
+	/>
+	<title>Portfolio - Bonraisin Axel</title>
+
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link
+		href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap"
+		rel="stylesheet"
+	/>
+	<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+	<header class="site-header">
+		<nav aria-label="Navigation principale">
+			<ul>
+				<li><a href="#presentation">Présentation</a></li>
+				<li><a href="#competences">Compétences</a></li>
+				<li><a href="#projets">Mes projets</a></li>
+				<li><a href="#rendez-vous">Rendez-vous</a></li>
+			</ul>
+		</nav>
+	</header>
+
+	<main class="portfolio-page">
+		<h1 class="visually-hidden">Bonraisin Axel - Portfolio</h1>
+
+		<!-- Vague 1 : header rouge → présentation rouge -->
+		<div class="wave-container" aria-hidden="true">
+			<svg viewBox="0 0 1000 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+				<path
+					d="M 0,0 L 0,100 C 100,50 300,150 500,100 S 700,50 800,150 S 900,75 1000,100 L 1000,0 Z"
+					fill="#ab6969"
+				/>
+			</svg>
+		</div>
+
+		<!-- Section Présentation -->
+		<section id="presentation" class="presentation-container">
+			<div class="image-container">
+				<img
+					src="images/me.avif"
+					alt="Photo de profil d'Axel Bonraisin"
+					class="presentation-image"
+				/>
+			</div>
+			<div class="presentation-description">
+				<h2>Bonjour ! 👋</h2>
+				<p>
+					Je suis un développeur web fullstack, grand passionné par une saga bien connue, indice
+					sur la photo !
+				</p>
+				<p>
+					Actuellement, je travaille sur le développement d'un site de jeux multijoueur inspiré de
+					cette passion. Ce projet personnel me permet de consolider mes compétences en frontend
+					et backend avec mon amour pour cette saga culte.
+				</p>
+				<p>Ah ! Et j'adore Python ! 🐍</p>
+			</div>
+		</section>
+
+		<!-- Vague 2 : présentation rouge → bulles gris -->
+		<div class="wave-container" aria-hidden="true">
+			<svg viewBox="0 0 1000 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+				<path
+					d="M 0,100 C 100,150 200,50 300,100 S 500,150 600,100 S 800,50 1000,100 L 1000,200 L 0,200 Z"
+					fill="#616161"
+				/>
+			</svg>
+		</div>
+
+		<!-- Section Compétences (bulles) -->
+		<section id="competences" class="bubbles-container" aria-label="Mes compétences techniques">
+			<button class="water-bubble" type="button" data-tech="html" aria-label="Voir les détails sur HTML">
+				<img src="images/html-logo.avif" alt="HTML" />
+			</button>
+			<button class="water-bubble" type="button" data-tech="css" aria-label="Voir les détails sur CSS">
+				<img src="images/css-logo.avif" alt="CSS" />
+			</button>
+			<button class="water-bubble" type="button" data-tech="javascript" aria-label="Voir les détails sur JavaScript">
+				<img src="images/javascript-logo.avif" alt="JavaScript" />
+			</button>
+			<button class="water-bubble" type="button" data-tech="react" aria-label="Voir les détails sur React">
+				<img src="images/react-logo.avif" alt="React" />
+			</button>
+			<button class="water-bubble" type="button" data-tech="python" aria-label="Voir les détails sur Python">
+				<img src="images/python-logo.avif" alt="Python" />
+			</button>
+			<button class="water-bubble" type="button" data-tech="django" aria-label="Voir les détails sur Django">
+				<img src="images/django-logo.avif" alt="Django" />
+			</button>
+			<button class="water-bubble" type="button" data-tech="nodejs" aria-label="Voir les détails sur Node.js">
+				<img src="images/nodejs-logo.avif" alt="Node.js" />
+			</button>
+			<button class="water-bubble" type="button" data-tech="mysql" aria-label="Voir les détails sur MySQL">
+				<img src="images/mysql-logo.avif" alt="MySQL" />
+			</button>
+		</section>
+
+		<!-- Modale Compétences -->
+		<div id="skill-modal" class="skill-modal__backdrop" role="presentation" hidden>
+			<div
+				class="skill-modal__panel"
+				role="dialog"
+				aria-modal="true"
+				aria-labelledby="skill-modal-title"
+			>
+				<button type="button" class="skill-modal__close" aria-label="Fermer la fenêtre">&times;</button>
+				<div class="skill-modal__image-wrap">
+					<img src="" alt="" class="skill-modal__logo" id="skill-modal-image" />
+				</div>
+				<div class="skill-modal__body">
+					<h2 id="skill-modal-title" class="skill-modal__title"></h2>
+					<div class="skill-modal__text-scroll">
+						<p class="skill-modal__text" id="skill-modal-text"></p>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Vague 3 : bulles gris → projets violet -->
+		<div class="wave-container" aria-hidden="true">
+			<svg viewBox="0 0 1000 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+				<path
+					d="M 0,0 L 0,120 Q 200,180 400,120 T 800,120 T 1000,80 L 1000,0 Z"
+					fill="#616161"
+				/>
+				<path
+					d="M 0,120 Q 200,180 400,120 T 800,120 T 1000,80 L 1000,200 L 0,200 Z"
+					fill="#3f365b"
+				/>
+			</svg>
+		</div>
+
+		<!-- Section Mes projets -->
+		<section id="projets" class="projects-container">
+			<div class="project-header">
+				<h2>Mon site de jeux</h2>
+				<p>
+					Ce projet est un site de jeu multijoueur en ligne que j'ai développé en utilisant
+					<strong>Python</strong> et le framework <strong>Django</strong>. Le site permet aux
+					utilisateurs de se connecter, de jouer en temps réel et de s'affronter dans un univers
+					immersif inspiré de ma passion. L'architecture backend est optimisée pour la gestion
+					des sessions multijoueurs, avec une interface frontend interactive développée en
+					<strong>JavaScript</strong>.
+				</p>
+				<p class="warning-text">
+					Attention le site n'étant pas encore lancé, le fonctionnement de certaines parties du
+					site peuvent varier
+				</p>
+			</div>
+
+			<div class="games-showcase">
+				<!-- Mini Quiz (réponses multiples) -->
+				<article class="game-showcase-item">
+					<div class="mini-game-container">
+						<div class="mini-game-wrapper">
+							<div class="quiz-root" id="mini-quiz">
+								<div class="question-container">
+									<h3 class="quiz-question">
+										Quelle maison remporte le plus souvent la Coupe des Quatre Maisons ?
+									</h3>
+								</div>
+								<div class="answers-grid" id="mini-quiz-answers"></div>
+							</div>
+						</div>
+					</div>
+					<div class="game-description">
+						<h3>Premier jeu</h3>
+						<p>Un quiz inspiré où les joueurs doivent trouver la bonne réponse</p>
+					</div>
+				</article>
+
+				<!-- Mini Revelio (Wordle-like) -->
+				<article class="game-showcase-item">
+					<div class="mini-game-container">
+						<div class="mini-game-wrapper">
+							<div class="revelio-info">
+								<p>Trouvez le mot de <strong>8</strong> lettres</p>
+								<p class="hint-text">
+									<span class="hint-correct">■</span> Bien placée
+									<span class="hint-present">■</span> Mal placée
+									<span class="hint-absent">■</span> Absente
+								</p>
+							</div>
+							<div class="revelio-board" id="mini-revelio-board"></div>
+						</div>
+					</div>
+					<div class="game-description">
+						<h3>Deuxième jeu</h3>
+						<p>Un jeu de devinettes où les joueurs doivent découvrir le mot mystère</p>
+					</div>
+				</article>
+
+				<!-- Mini Quiz Texte (input + plume) -->
+				<article class="game-showcase-item">
+					<div class="mini-game-container">
+						<div class="mini-game-wrapper quiz-text-root">
+							<div class="question-container">
+								<h3 class="quiz-question">
+									Quel est le mot de passe de la Grosse Dame pour entrer dans la salle commune de Gryffondor ?
+								</h3>
+							</div>
+							<div class="text-answer">
+								<input
+									type="text"
+									class="text-answer__input"
+									id="mini-quiztext-input"
+									value=""
+									readonly
+									aria-label="Réponse"
+								/>
+								<button type="button" class="text-answer__submit" disabled aria-label="Envoyer">
+									<img src="images/feather.avif" alt="" class="submit-icon" />
+								</button>
+							</div>
+							<div class="text-answer__feedback-wrap" id="mini-quiztext-feedback" hidden>
+								<span class="text-answer__feedback">✓ Bonne réponse !</span>
+							</div>
+						</div>
+					</div>
+					<div class="game-description">
+						<h3>Troisième jeu</h3>
+						<p>Devinez le mot à partir de sa définition</p>
+					</div>
+				</article>
+			</div>
+
+			<!-- Bouton Multijoueur (lien externe vers la salle) -->
+			<div class="button-container">
+				<a
+					href="https://www.sallesurdemande.com/multiplayer/4fe46cda-76fd-4507-b589-c0cda4c35784"
+					target="_blank"
+					rel="noopener noreferrer"
+					class="ds-btn ds-btn--success"
+				>
+					<span class="ds-btn__face">Multijoueur</span>
+				</a>
+			</div>
+
+			<!-- Projet Crea by Emma -->
+			<div class="github-project">
+				<div class="github-project-image">
+					<img src="images/creabyemmalogo.avif" alt="Logo Crea by Emma" />
+					<a
+						href="https://creabyemma.com"
+						target="_blank"
+						rel="noopener noreferrer"
+						class="ds-btn ds-btn--info"
+					>
+						<span class="ds-btn__face">Site</span>
+					</a>
+				</div>
+				<div class="github-project-description">
+					<h2>Site de vêtements</h2>
+					<p>
+						Un site vitrine responsive et accessible, il offre une expérience utilisateur fluide
+						et intuitive. Développé avec <strong>Django</strong>, des mises à jour futures comme
+						l'implémentation d'un système de paiement, d'un panier, d'un système de gestion de
+						commandes et d'un système de gestion de stock pourront être ajoutées.
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- Vague 4 : projets violet → RDV rouge -->
+		<div class="wave-container" aria-hidden="true">
+			<svg viewBox="0 0 1000 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+				<path
+					d="M 0,0 L 0,100 Q 150,150 350,100 T 700,100 T 1000,50 L 1000,0 Z"
+					fill="#3f365b"
+				/>
+				<path
+					d="M 0,100 Q 150,150 350,100 T 700,100 T 1000,50 L 1000,200 L 0,200 Z"
+					fill="#ab6969"
+				/>
+			</svg>
+		</div>
+
+		<!-- Section Rendez-vous -->
+		<section id="rendez-vous" class="appointment-section">
+			<h2 class="section-title">Prendre rendez-vous</h2>
+			<p class="section-description">Sélectionnez une date pour voir les créneaux disponibles</p>
+
+			<div class="appointment-container">
+				<!-- Calendrier mensuel -->
+				<div class="calendar-wrapper">
+					<div class="calendar-container">
+						<div class="calendar-header">
+							<button type="button" class="nav-btn" id="prev-month" aria-label="Mois précédent">‹</button>
+							<h3 id="calendar-title">Mai 2026</h3>
+							<button type="button" class="nav-btn" id="next-month" aria-label="Mois suivant">›</button>
+						</div>
+						<div class="calendar-grid" id="calendar-grid"></div>
+						<div class="calendar-legend">
+							<div class="legend-item">
+								<span class="legend-color green"></span>
+								<span>Beaucoup de créneaux</span>
+							</div>
+							<div class="legend-item">
+								<span class="legend-color orange"></span>
+								<span>Peu de créneaux</span>
+							</div>
+							<div class="legend-item">
+								<span class="legend-color red"></span>
+								<span>Complet</span>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- Créneaux horaires -->
+				<div class="timeslots-wrapper">
+					<p class="timeslots-placeholder" id="timeslots-placeholder">
+						👈 Sélectionnez une date dans le calendrier
+					</p>
+
+					<div class="time-slots-container" id="timeslots-container" hidden>
+						<div class="time-slots-header">
+							<h4 id="timeslots-date"></h4>
+						</div>
+						<div class="slots-grid" id="slots-grid"></div>
+
+						<form class="booking-form" id="booking-form" hidden novalidate>
+							<div class="form-grid">
+								<div class="form-field full-width">
+									<label for="description" class="visually-hidden">Description</label>
+									<textarea
+										id="description"
+										name="description"
+										placeholder="Décrivez brièvement le motif de votre rendez-vous..."
+										rows="4"
+									></textarea>
+								</div>
+								<div class="form-field">
+									<label for="firstName">Prénom <span class="required">*</span></label>
+									<input id="firstName" name="firstName" type="text" placeholder="Votre prénom" required />
+								</div>
+								<div class="form-field">
+									<label for="lastName">Nom <span class="required">*</span></label>
+									<input id="lastName" name="lastName" type="text" placeholder="Votre nom" required />
+								</div>
+								<div class="form-field">
+									<label for="email">Email <span class="required">*</span></label>
+									<input id="email" name="email" type="email" placeholder="votre@email.com" required />
+								</div>
+								<div class="form-field">
+									<label for="phone">Téléphone</label>
+									<input id="phone" name="phone" type="tel" placeholder="06 12 34 56 78" />
+								</div>
+							</div>
+							<button type="submit" class="book-btn">Réserver ce créneau</button>
+						</form>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<div class="social-links">
+			<a href="https://github.com/Moon3233" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+				<img src="images/github.avif" class="github-footer" alt="" />
+			</a>
+			<a href="https://www.linkedin.com/in/axelbonraisin/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+				<img src="images/linkedin.avif" alt="" />
+			</a>
+			<a href="mailto:bonraisin.axel@gmail.com" aria-label="Envoyer un email">
+				<img src="images/gmail.avif" alt="" />
+			</a>
+		</div>
+	</footer>
+
+	<!-- Toast (notifications non-bloquantes, remplace alert/confirm) -->
+	<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+	<script src="js/script.js" defer></script>
+</body>
+</html>
